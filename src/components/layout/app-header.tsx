@@ -1,34 +1,33 @@
 
 "use client";
 
-import { Bell, Search } from "lucide-react";
+import { usePathname } from "next/navigation";
 
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 
+const routeTitles: Record<string, string> = {
+  "/dashboard": "Dashboard",
+  "/projects": "Projects",
+  "/tasks": "My tasks",
+  "/users": "Team",
+  "/notifications": "Notifications",
+  "/settings": "Settings",
+};
+
 export function AppHeader() {
+  const pathname = usePathname();
+  const pageTitle = routeTitles[pathname] ?? "Workspace";
+
   return (
-    <header className="flex h-16 items-center gap-4 border-b px-6">
-      <SidebarTrigger />
-
+    <header className="flex min-h-16 items-center gap-4 border-b bg-background/90 px-4 sm:px-6">
+      <SidebarTrigger aria-label="Toggle navigation" />
       <Separator orientation="vertical" className="h-6" />
-
-      <div className="relative hidden w-full max-w-sm md:block">
-        <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-
-        <Input
-          placeholder="Search projects, tasks..."
-          className="pl-9"
-        />
-      </div>
-
-      <div className="ml-auto">
-        <Button variant="ghost" size="icon">
-          <Bell className="size-5" />
-          <span className="sr-only">Notifications</span>
-        </Button>
+      <div className="min-w-0">
+        <p className="truncate text-sm font-semibold">{pageTitle}</p>
+        <p className="hidden text-xs text-muted-foreground sm:block">
+          TaskFlow workspace
+        </p>
       </div>
     </header>
   );

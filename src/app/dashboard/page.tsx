@@ -37,6 +37,10 @@ export default function DashboardPage() {
     );
   }
 
+  if (!data) {
+    return <p className="text-muted-foreground">Dashboard data is unavailable.</p>;
+  }
+
   const stats = [
     {
       title: "Total Users",
@@ -67,7 +71,7 @@ export default function DashboardPage() {
           Dashboard
         </h1>
         <p className="text-muted-foreground">
-          Welcome back! Here's your workspace overview.
+          Welcome back! Here&apos;s your workspace overview.
         </p>
       </div>
 

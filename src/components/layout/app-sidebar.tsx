@@ -45,7 +45,7 @@ const navigationItems = [
   },
   {
     title: "Team",
-    url: "/team",
+    url: "/users",
     icon: Users,
   },
 ];

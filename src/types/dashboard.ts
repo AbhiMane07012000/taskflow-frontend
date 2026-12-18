@@ -1,14 +1,10 @@
+import type { TaskStatus } from "@/types/domain";
+import type { UserRole } from "@/types/auth";
 
 export interface DashboardStats {
   totalUsers: number;
   totalProjects: number;
   totalTasks: number;
-
-  taskStatusCount: Record<string, number>;
-
-  userRoleCount: {
-    SUPER_ADMIN: number;
-    ADMIN: number;
-    USER: number;
-  };
+  taskStatusCount: Partial<Record<TaskStatus, number>>;
+  userRoleCount: Partial<Record<UserRole, number>>;
 }

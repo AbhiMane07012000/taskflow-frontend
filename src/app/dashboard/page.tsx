@@ -1,9 +1,8 @@
 
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
-
-import { getDashboardStats } from "@/lib/dashboard";
+import { useDashboard } from "@/hooks/use-dashboard";
+import { getApiErrorMessage } from "@/lib/api-error";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -15,15 +14,7 @@ import {
 } from "lucide-react";
 
 export default function DashboardPage() {
-  const {
-    data,
-    isLoading,
-    isError,
-    error,
-  } = useQuery({
-    queryKey: ["dashboard-stats"],
-    queryFn: getDashboardStats,
-  });
+  const { data, isLoading, isError, error } = useDashboard();
 
   if (isLoading) {
     return <p>Loading dashboard...</p>;
@@ -32,9 +23,13 @@ export default function DashboardPage() {
   if (isError) {
     return (
       <div className="text-destructive">
-        Failed to load dashboard: {error.message}
+        Failed to load dashboard: {getApiErrorMessage(error)}
       </div>
     );
+  }
+
+  if (!data) {
+    return <p className="text-muted-foreground">Dashboard data is unavailable.</p>;
   }
 
   const stats = [
@@ -55,7 +50,7 @@ export default function DashboardPage() {
     },
     {
       title: "Admins",
-      value: data.userRoleCount.ADMIN,
+      value: data.userRoleCount.ADMIN ?? 0,
       icon: ShieldCheck,
     },
   ];
@@ -67,7 +62,7 @@ export default function DashboardPage() {
           Dashboard
         </h1>
         <p className="text-muted-foreground">
-          Welcome back! Here's your workspace overview.
+          Welcome back! Here&apos;s your workspace overview.
         </p>
       </div>
 

@@ -1,4 +1,5 @@
 
+import { AuthGuard } from "@/components/auth/auth-guard";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { AppHeader } from "@/components/layout/app-header";
 import {
@@ -14,16 +15,18 @@ export default function DashboardLayout({
   children,
 }: DashboardLayoutProps) {
   return (
-    <SidebarProvider>
-      <AppSidebar />
+    <AuthGuard>
+      <SidebarProvider>
+        <AppSidebar />
 
-      <SidebarInset>
-        <AppHeader />
+        <SidebarInset>
+          <AppHeader />
 
-        <main className="flex-1 space-y-6 p-6">
-          {children}
-        </main>
-      </SidebarInset>
-    </SidebarProvider>
+          <main className="min-w-0 flex-1 space-y-6 bg-muted/30 p-4 sm:p-6 lg:p-8">
+            {children}
+          </main>
+        </SidebarInset>
+      </SidebarProvider>
+    </AuthGuard>
   );
 }

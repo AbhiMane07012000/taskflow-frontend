@@ -1,5 +1,5 @@
 
-import { api } from "@/lib/api";
+import { api, refreshSession } from "@/lib/api";
 
 import type {
   LoginRequest,
@@ -48,11 +48,7 @@ export async function getCurrentUser(
 }
 
 export async function refreshAccessToken(): Promise<RefreshResponse> {
-  const response = await api.post<RefreshResponse>(
-    "/api/auth/refresh"
-  );
-
-  return response.data;
+  return { accessToken: await refreshSession() };
 }
 
 export async function logoutUser(

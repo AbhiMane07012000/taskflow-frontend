@@ -12,8 +12,10 @@ import {
 import type { User } from "@/types/auth";
 import {
   getCurrentUser,
+  logoutUser,
   refreshAccessToken,
 } from "@/lib/auth";
+import axios from "axios";
 import { setAccessToken, clearAccessToken } from "@/lib/token-store";
 
 interface AuthContextType {
@@ -22,7 +24,7 @@ interface AuthContextType {
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (user: User, token: string) => void;
-  logout: () => void;
+  logout: () => Promise<void>;
 }
 
 interface AuthProviderProps {
@@ -38,6 +40,22 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   useEffect(() => {
     let isMounted = true;
+
+    function handleTokenRefreshed(event: Event) {
+      const token = (event as CustomEvent<{ token?: string }>).detail?.token;
+      if (isMounted && token) setAccessTokenState(token);
+    }
+
+    function handleSessionExpired() {
+      clearAccessToken();
+      if (isMounted) {
+        setAccessTokenState(null);
+        setUser(null);
+      }
+    }
+
+    window.addEventListener("auth:token-refreshed", handleTokenRefreshed);
+    window.addEventListener("auth:session-expired", handleSessionExpired);
 
     async function restoreSession() {
       try {
@@ -70,6 +88,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
     return () => {
       isMounted = false;
+      window.removeEventListener("auth:token-refreshed", handleTokenRefreshed);
+      window.removeEventListener("auth:session-expired", handleSessionExpired);
     };
   }, []);
 
@@ -80,11 +100,29 @@ export function AuthProvider({ children }: AuthProviderProps) {
     setIsLoading(false);
   }
 
-  function logout() {
-    clearAccessToken();
-    setAccessTokenState(null);
-    setUser(null);
-    setIsLoading(false);
+  async function logout() {
+    const token = accessToken;
+
+    try {
+      if (token) {
+        try {
+          await logoutUser(token);
+        } catch (error) {
+          if (!axios.isAxiosError(error) || error.response?.status !== 401) {
+            throw error;
+          }
+
+          const refreshed = await refreshAccessToken();
+          setAccessToken(refreshed.accessToken);
+          await logoutUser(refreshed.accessToken);
+        }
+      }
+    } finally {
+      clearAccessToken();
+      setAccessTokenState(null);
+      setUser(null);
+      setIsLoading(false);
+    }
   }
 
   const value: AuthContextType = {

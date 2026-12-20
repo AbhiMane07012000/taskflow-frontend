@@ -1,14 +1,18 @@
 
 "use client";
 
-import { Bell, Search } from "lucide-react";
+import { LogOut, Search } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import { useAuth } from "@/components/auth-provider";
+import { NotificationsMenu } from "@/components/layout/notifications-menu";
 
 export function AppHeader() {
+  const { user, logout } = useAuth();
+
   return (
     <header className="flex h-16 items-center gap-4 border-b px-6">
       <SidebarTrigger />
@@ -25,9 +29,18 @@ export function AppHeader() {
       </div>
 
       <div className="ml-auto">
-        <Button variant="ghost" size="icon">
-          <Bell className="size-5" />
-          <span className="sr-only">Notifications</span>
+        <span className="mr-3 hidden text-sm text-muted-foreground sm:inline">
+          {user?.username}
+        </span>
+        <NotificationsMenu />
+        <Button
+          className="ml-1"
+          variant="ghost"
+          size="icon"
+          aria-label="Sign out"
+          onClick={() => void logout()}
+        >
+          <LogOut className="size-5" />
         </Button>
       </div>
     </header>

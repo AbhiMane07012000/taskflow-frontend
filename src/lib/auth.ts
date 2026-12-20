@@ -7,7 +7,6 @@ import type {
   RegisterRequest,
   RegisterResponse,
   MeResponse,
-  RefreshResponse,
 } from "@/types/auth";
 
 export async function registerUser(
@@ -42,14 +41,6 @@ export async function getCurrentUser(
         Authorization: `Bearer ${accessToken}`,
       },
     }
-  );
-
-  return response.data;
-}
-
-export async function refreshAccessToken(): Promise<RefreshResponse> {
-  const response = await api.post<RefreshResponse>(
-    "/api/auth/refresh"
   );
 
   return response.data;

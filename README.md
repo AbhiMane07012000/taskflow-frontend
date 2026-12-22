@@ -1,57 +1,124 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TaskFlow Frontend
 
-## Getting Started
+A Next.js web client for authentication, projects, tasks, comments, notifications, dashboards, team management, plans, and subscription billing.
 
-First, run the development server:
+It uses the Task Management API for data and authentication, React Query for server state, and the App Router for public and protected pages.
+
+## Requirements
+
+- Node.js 20 or later
+- npm
+- A running instance of the Task Management API
+
+## Setup
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create a `.env.local` file in the project root and set the API origin:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000
+```
+
+The API URL must include the backend origin but not the `/api` prefix. Do not commit secrets or credentials in `NEXT_PUBLIC_*` variables.
+
+## Run
+
+Start the frontend development server with automatic reload:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in the browser. The default API base URL is `http://localhost:5000`, and Swagger documentation is available at `http://localhost:5000/api-docs` when Swagger is enabled by the backend.
 
-## Authentication
+For a production build:
 
-- Sign in at `/login` or create an account at `/register`.
-- Dashboard routes wait for session restoration and redirect unauthenticated users to sign in.
-- Access tokens are kept in memory. Session restoration and renewal use the backend's HTTP-only `jid` cookie through the centralized Axios client.
-- Set `NEXT_PUBLIC_API_URL` to the backend origin (for local development, `http://localhost:5000`).
+```bash
+npm run build
+npm start
+```
 
-The backend currently sets the refresh cookie with `secure: true`. Verify that your browser accepts it in your local HTTP setup; if refresh fails after login, the backend cookie configuration or local HTTPS setup needs attention. The frontend does not read or replace the refresh cookie.
+Run lint checks with:
 
-App Router route groups `(auth)` and `(dashboard)` organize public and protected pages without changing their URLs. Place future protected sections under `(dashboard)` so they inherit the shared authentication guard and workspace shell.
+```bash
+npm run lint
+```
 
-The dashboard only renders the “Users by role” chart for `SUPER_ADMIN`. The backend dashboard endpoint still returns role counts to all authenticated users, so this UI condition is not a backend security boundary.
+## Application modules
 
-All authenticated users can list projects. Project members can open and view project details and tasks; `ADMIN`, `SUPER_ADMIN`, and project creators can view and edit project details, assign/remove members, and request AI task suggestions. Only `SUPER_ADMIN` can create or delete projects. AI suggestions render as Markdown. Assignments are saved even if the optional email notification fails, and the UI reports that warning.
+| Module | Route |
+| --- | --- |
+| Landing page | `/` |
+| Login | `/login` |
+| Registration | `/register` |
+| Dashboard | `/dashboard` |
+| Projects | `/projects` |
+| Project details | `/projects/[id]` |
+| Team | `/team` |
+| Plans and billing | `/plans` |
+| Settings | `/settings` |
 
-Project details include a three-column task board where authorized users can drag tasks between statuses. Selecting a task opens a details dialog for its description, status, editing, and single project-member assignee; there is no separate `/tasks` page. Task comments support one JPG, PNG, or WebP image up to 5 MB. `ADMIN` and `SUPER_ADMIN` can assign only project members, and must remove the current assignee before assigning another. Regular users see tasks they created, are assigned to, or can access through a project. Task creators and project creators can edit task details; assignees can update status; `ADMIN` and `SUPER_ADMIN` have workspace-wide task access. Task creation is available to admin roles; `SUPER_ADMIN` must also own or belong to the selected project. Only `SUPER_ADMIN` can delete tasks. Task priority and date fields are not exposed because the task API does not currently accept them.
+## Authentication and session handling
 
-The Team page uses the existing user directory API: `ADMIN` can search and view users, while `SUPER_ADMIN` can update usernames, emails, and `USER`/`ADMIN` roles or reset passwords. The backend has no admin user-create or delete endpoint, so those actions are not exposed.
+- Login and registration are available through the public auth pages.
+- Access tokens are kept in memory.
+- Session restoration and renewal use the backend refresh endpoint and HTTP-only refresh cookie through the centralized Axios client.
+- Protected pages wait for session restoration before rendering and redirect unauthenticated users to `/login`.
+- App Router route groups `(auth)` and `(dashboard)` organize public and protected pages without changing their URLs.
 
-The header notification menu lists the signed-in user's notifications, shows an unread count, refreshes periodically, and supports marking one or all notifications as read. Task comment `@username` mentions notify assigned users.
+Ensure `NEXT_PUBLIC_API_URL` matches the backend origin allowed by the backend CORS configuration. If refresh login fails in a local HTTP setup, verify the backend refresh-cookie settings; the frontend never reads or replaces that cookie.
 
-The Plans page lists active plans and can create a payment order for paid plans. The current backend does not expose payment verification or a current-subscription endpoint, so orders do not activate a subscription and the UI explicitly says so.
+## Projects and tasks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All authenticated users can list projects. Project members can open project details and tasks. Authorized users can create, edit, assign, and manage project work according to their role.
 
-## Learn More
+- Project dashboards include a three-column Kanban board for Pending, In Progress, and Completed tasks.
+- Project members can drag tasks between statuses when their role permits it.
+- Task details support editing, comments, and a single project-member assignee.
+- Task comments support one JPG, PNG, or WebP image up to 5 MB.
+- Project context can be used to request AI task suggestions.
+- `@username` mentions in comments notify assigned users through the notifications API.
 
-To learn more about Next.js, take a look at the following resources:
+Only `SUPER_ADMIN` users can create or delete projects. Regular users see tasks they created, are assigned to, or can access through a project. Task creators and project creators can edit task details, assignees can update status, and `ADMIN` or `SUPER_ADMIN` users have expanded workspace access based on the backend rules.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Dashboard, team, and notifications
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- The dashboard displays workspace totals and visual summaries.
+- The users-by-role chart is restricted to `SUPER_ADMIN` users.
+- `ADMIN` users can search and view the user directory.
+- `SUPER_ADMIN` users can update usernames, emails, roles, and reset passwords.
+- The backend does not currently expose admin user creation or deletion, so the frontend does not show those actions.
+- The header notification menu lists unread and recent notifications, refreshes periodically, and can mark one or all notifications as read.
 
-## Deploy on Vercel
+## Plans and billing
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The `/plans` page is available to `SUPER_ADMIN` users. It lists active plans, the current subscription, payment history, and plan limits.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Paid plan checkout uses Razorpay Checkout:
+
+- The frontend creates an order through `POST /api/payments/create-order`.
+- The backend determines the amount from the selected database plan.
+- Razorpay Checkout collects the payment.
+- The frontend sends the checkout response to `POST /api/payments/verify`.
+- The backend verifies the signature and payment capture before activating the subscription.
+- Repeated verification is handled as an idempotent operation.
+- Subscriptions are one-time purchases and do not auto-renew.
+
+The frontend is also prepared to display current subscription status and recent payment history through `GET /api/subscriptions/me` and `GET /api/payments/history`.
+
+## Project structure
+
+```text
+src/
+  app/          App Router pages and route groups
+  components/   Shared UI and feature components
+  hooks/        React Query hooks
+  lib/          API clients and shared utilities
+  types/        Shared TypeScript types
+public/         Static assets
+```

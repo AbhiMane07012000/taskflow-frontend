@@ -85,7 +85,8 @@ const workflowSteps = [
   {
     number: "01",
     title: "Create Workspace",
-    description: "Set up an organizational space and invite members with roles.",
+    description:
+      "Set up an organizational space and invite members with roles.",
   },
   {
     number: "02",
@@ -95,12 +96,14 @@ const workflowSteps = [
   {
     number: "03",
     title: "Assign Tasks",
-    description: "Break goals into prioritized tasks or start with AI suggestions.",
+    description:
+      "Break goals into prioritized tasks or start with AI suggestions.",
   },
   {
     number: "04",
     title: "Collaborate",
-    description: "Discuss decisions and share updates directly inside each task.",
+    description:
+      "Discuss decisions and share updates directly inside each task.",
   },
   {
     number: "05",
@@ -112,8 +115,9 @@ const workflowSteps = [
 const plans = [
   {
     name: "Go",
-    price: "Free",
-    detail: "For small teams getting started with structured projects and tasks.",
+    price: "₹79",
+    detail:
+      "For small teams getting started with structured projects and tasks.",
     features: ["3 projects", "5 members per project", "1,500 tasks"],
     button: "Get started",
     href: "/register",
@@ -121,7 +125,8 @@ const plans = [
   {
     name: "Pro",
     price: "₹399",
-    detail: "For growing teams needing more projects, members, and AI task tools.",
+    detail:
+      "For growing teams needing more projects, members, and AI task tools.",
     features: [
       "20 projects",
       "10 members per project",
@@ -153,7 +158,9 @@ function BrandLogo({ footer = false }: { footer?: boolean }) {
       alt="TaskFlow Pro — Plan, Manage, Collaborate"
       width={2172}
       height={724}
-      className={footer ? "h-9 w-auto object-contain" : "h-10 w-auto object-contain"}
+      className={
+        footer ? "h-9 w-auto object-contain" : "h-10 w-auto object-contain"
+      }
       priority={!footer}
     />
   );
@@ -179,14 +186,18 @@ function TaskCard({
           <Check className="size-2.5" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-xs leading-5 font-medium text-[#1D192D]">{title}</p>
+          <p className="text-xs leading-5 font-medium text-[#1D192D]">
+            {title}
+          </p>
           <div className="mt-2 flex items-center justify-between gap-2">
             <span
               className={`rounded-sm px-2 py-0.5 text-[10px] font-medium ${status === "Pending" ? "bg-[#F5EEFF] text-[#5104CD]" : status === "In progress" ? "bg-[#FCE9FF] text-[#7B1688]" : "bg-[#E8F3EA] text-[#1E5631]"}`}
             >
               {status}
             </span>
-            <span className={`flex size-6 items-center justify-center rounded-full text-[9px] font-semibold text-white ${tint}`}>
+            <span
+              className={`flex size-6 items-center justify-center rounded-full text-[9px] font-semibold text-white ${tint}`}
+            >
               {initials}
             </span>
           </div>
@@ -209,7 +220,10 @@ export default function Home() {
             <BrandLogo />
           </Link>
 
-          <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
+          <nav
+            className="hidden items-center gap-7 md:flex"
+            aria-label="Main navigation"
+          >
             {[
               ["Product", "#product"],
               ["Features", "#features"],
@@ -234,11 +248,11 @@ export default function Home() {
               Sign in
             </Link>
             <Link
-              className="inline-flex items-center gap-2 rounded bg-[#1D192D] px-4 py-2.5 text-sm font-semibold text-[#FAF8FF] transition-colors hover:bg-[#49445A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5104CD] focus-visible:ring-offset-2"
+              className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded bg-[#1D192D] px-3 text-xs font-semibold text-[#FAF8FF] transition-colors hover:bg-[#49445A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5104CD] focus-visible:ring-offset-2 sm:h-11 sm:gap-2 sm:px-4 sm:text-sm"
               href="/register"
             >
-              Get started
-              <ArrowRight className="size-4" />
+              Get Started
+              <ArrowRight className="size-4 shrink-0" />
             </Link>
             <details className="group relative md:hidden">
               <summary className="flex size-10 cursor-pointer list-none items-center justify-center rounded border border-[#E7DFF4] bg-white [&::-webkit-details-marker]:hidden">
@@ -275,10 +289,6 @@ export default function Home() {
         id="top"
       >
         <div>
-          <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-[#5104CD]">
-            <span className="size-2 rounded-full bg-[#A200BA]" />
-            MULTI-TENANT WORKSPACES <span className="text-[#A200BA]">·</span> RBAC
-          </p>
           <h1 className="mt-5 max-w-xl font-display text-[42px] leading-[1.12] font-bold tracking-[-0.04em] text-[#1D192D] sm:text-[52px] sm:leading-[1.08]">
             Good work starts with a clear next step.
           </h1>
@@ -305,7 +315,7 @@ export default function Home() {
           <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-[#E7DFF4] pt-5 text-xs text-[#49445A]">
             <span className="inline-flex items-center gap-2">
               <Workflow className="size-4 text-[#5104CD]" />
-              Multi-tenant workspaces
+              Workspaces
             </span>
             <span className="inline-flex items-center gap-2">
               <ShieldCheck className="size-4 text-[#5104CD]" />
@@ -327,7 +337,9 @@ export default function Home() {
                 <ChevronRight className="size-3" />
                 <span>Projects</span>
                 <ChevronRight className="size-3" />
-                <span className="truncate font-semibold text-[#1D192D]">Price Me</span>
+                <span className="truncate font-semibold text-[#1D192D]">
+                  Price Me
+                </span>
               </div>
               <button
                 className="ml-2 flex size-8 shrink-0 items-center justify-center rounded border border-[#E7DFF4] text-[#49445A]"
@@ -486,23 +498,28 @@ export default function Home() {
                     TEAM
                   </p>
                   <div className="mt-3 flex -space-x-2">
-                    {["bg-[#5104CD]", "bg-[#A200BA]", "bg-[#1E5631]", "bg-[#D48600]"].map(
-                      (color, index) => (
-                        <span
-                          className={`flex size-6 items-center justify-center rounded-full border-2 border-white text-[8px] text-white ${color}`}
-                          key={color}
-                        >
-                          {["A", "S", "J", "M"][index]}
-                        </span>
-                      ),
-                    )}
+                    {[
+                      "bg-[#5104CD]",
+                      "bg-[#A200BA]",
+                      "bg-[#1E5631]",
+                      "bg-[#D48600]",
+                    ].map((color, index) => (
+                      <span
+                        className={`flex size-6 items-center justify-center rounded-full border-2 border-white text-[8px] text-white ${color}`}
+                        key={color}
+                      >
+                        {["A", "S", "J", "M"][index]}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </aside>
               <div className="min-w-0 flex-1 p-4 sm:p-5">
                 <div className="flex items-center justify-between gap-3 border-b border-[#E7DFF4] pb-3">
                   <div>
-                    <p className="text-[10px] text-[#615B73]">PROJECTS / PRICE ME</p>
+                    <p className="text-[10px] text-[#615B73]">
+                      PROJECTS / PRICE ME
+                    </p>
                     <h3 className="mt-1 font-display text-sm font-semibold">
                       Project tasks
                     </h3>
@@ -528,22 +545,29 @@ export default function Home() {
                         {status}
                       </p>
                       <div className="space-y-2">
-                        {[title, status === "Pending" ? "Review requirements" : status === "In progress" ? "Prepare updates" : "Share with team"].map(
-                          (task, index) => (
-                            <div
-                              className="rounded border border-[#E7DFF4] p-2.5"
-                              key={task}
-                            >
-                              <p className="text-[10px] leading-4 font-medium">{task}</p>
-                              <div className="mt-3 flex items-center justify-between text-[9px] text-[#615B73]">
-                                <span className="rounded bg-[#F5EEFF] px-1.5 py-0.5">
-                                  {index === 0 ? "High priority" : "Task"}
-                                </span>
-                                <span>{index === 0 ? "12/24" : "12/26"}</span>
-                              </div>
+                        {[
+                          title,
+                          status === "Pending"
+                            ? "Review requirements"
+                            : status === "In progress"
+                              ? "Prepare updates"
+                              : "Share with team",
+                        ].map((task, index) => (
+                          <div
+                            className="rounded border border-[#E7DFF4] p-2.5"
+                            key={task}
+                          >
+                            <p className="text-[10px] leading-4 font-medium">
+                              {task}
+                            </p>
+                            <div className="mt-3 flex items-center justify-between text-[9px] text-[#615B73]">
+                              <span className="rounded bg-[#F5EEFF] px-1.5 py-0.5">
+                                {index === 0 ? "High priority" : "Task"}
+                              </span>
+                              <span>{index === 0 ? "12/24" : "12/26"}</span>
                             </div>
-                          ),
-                        )}
+                          </div>
+                        ))}
                       </div>
                     </div>
                   ))}
@@ -593,7 +617,9 @@ export default function Home() {
               <h3 className="mt-2 font-display text-base leading-6 font-semibold">
                 {title}
               </h3>
-              <p className="mt-2 text-sm leading-6 text-[#49445A]">{description}</p>
+              <p className="mt-2 text-sm leading-6 text-[#49445A]">
+                {description}
+              </p>
               {number === "01" && (
                 <div className="mt-4 space-y-2 border-t border-[#E7DFF4] pt-3 text-[11px] text-[#49445A]">
                   <div className="flex justify-between">
@@ -618,7 +644,10 @@ export default function Home() {
                     ["Review migration script", "Urgent"],
                     ["Update workspace invite copy", "Normal"],
                   ].map(([task, priority]) => (
-                    <div className="flex items-center justify-between gap-2 text-[10px]" key={task}>
+                    <div
+                      className="flex items-center justify-between gap-2 text-[10px]"
+                      key={task}
+                    >
                       <span className="truncate text-[#49445A]">{task}</span>
                       <span className="shrink-0 rounded-sm bg-[#F5EEFF] px-1.5 py-0.5 text-[#5104CD]">
                         {priority}
@@ -650,16 +679,31 @@ export default function Home() {
             </p>
           </div>
           <div className="relative mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            <div className="absolute top-5 right-[10%] left-[10%] hidden h-px bg-[#E7DFF4] lg:block" />
-            {workflowSteps.map(({ number, title, description }) => (
-              <article className="relative" key={number}>
-                <span className="flex size-10 items-center justify-center rounded-full border border-[#D8C9F0] bg-[#FAF8FF] font-display text-xs font-bold text-[#5104CD]">
-                  {number}
-                </span>
-                <h3 className="mt-4 font-display text-sm font-semibold">{title}</h3>
-                <p className="mt-2 text-xs leading-5 text-[#49445A]">{description}</p>
-              </article>
-            ))}
+           
+            {workflowSteps.map(({ number, title, description }, index) => (
+  <article
+    className="relative"
+    key={number}
+  >
+    {/* Connector line */}
+    {index !== workflowSteps.length - 1 && (
+      <div className="absolute left-5 top-5 hidden h-px w-[calc(100%+1.25rem)] bg-[#D8C9F0] lg:block" />
+    )}
+
+    {/* Step number */}
+    <span className="relative z-10 flex size-10 items-center justify-center rounded-full border border-[#D8C9F0] bg-[#FAF8FF] font-display text-xs font-bold text-[#5104CD]">
+      {number}
+    </span>
+
+    <h3 className="mt-4 font-display text-sm font-semibold">
+      {title}
+    </h3>
+
+    <p className="mt-2 text-xs leading-5 text-[#49445A]">
+      {description}
+    </p>
+  </article>
+))}
           </div>
         </div>
       </section>
@@ -705,8 +749,8 @@ export default function Home() {
               </span>
             </div>
             <p className="py-4 text-sm leading-6 text-[#49445A]">
-              Add filtering functionality to the List Feed so people can
-              quickly find the records they need.
+              Add filtering functionality to the List Feed so people can quickly
+              find the records they need.
             </p>
             <div className="grid gap-3 border-t border-[#E7DFF4] py-4 sm:grid-cols-2">
               <div className="rounded bg-[#FAF8FF] p-3">
@@ -773,7 +817,9 @@ export default function Home() {
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <h3 className="font-display text-xl font-semibold">{plan.name}</h3>
+                    <h3 className="font-display text-xl font-semibold">
+                      {plan.name}
+                    </h3>
                     {plan.popular && (
                       <span className="rounded-sm bg-[#5104CD] px-2.5 py-1 text-[10px] font-semibold text-white">
                         Most popular
@@ -851,7 +897,10 @@ export default function Home() {
               Structured project management for focused teams.
             </p>
           </div>
-          <nav className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-[#49445A]" aria-label="Footer navigation">
+          <nav
+            className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-[#49445A]"
+            aria-label="Footer navigation"
+          >
             {[
               ["Product", "#product"],
               ["Features", "#features"],

@@ -36,6 +36,25 @@ export const metadata: Metadata = {
   },
   description:
     "Manage projects, organize tasks, and collaborate with your team using TaskFlow Pro.",
+  applicationName: "TaskFlow Pro",
+  authors: [{ name: "Abhijeet Mane" }],
+  creator: "Abhijeet Mane",
+  keywords: [
+    "TaskFlow Pro",
+    "TaskFlow",
+    "taskflowpro",
+    "taskflow pro",
+    "Project Management Software",
+    "Task Management System",
+    "Task Management Application",
+    "Project Tracking Software",
+    "Team Collaboration Platform",
+    "SaaS Project Management",
+    "Task Tracking Tool",
+    "Team Productivity Tool",
+    "Project Planning Software",
+    "Task Assignment",
+  ],  
   verification: {
     google: "Iiqhz8xRV6A80AdIX4A2JSBcqNpfGYDi0DOT9oGri4g"
   },
